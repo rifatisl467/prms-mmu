@@ -9,7 +9,7 @@ if (!token || role !== 'renter') {
 // ======= FETCH MY LISTINGS =======
 async function fetchMyListings() {
   try {
-    const res = await fetch('http://localhost:5000/api/rooms/my-listings', {
+    const res = await fetch('https://prms-mmu.onrender.com/api/rooms/my-listings', {
       headers: { Authorization: `Bearer ${token}` }
     });
 
@@ -112,7 +112,7 @@ async function uploadRoom() {
     formData.append('description', description);
     formData.append('photo', photo);
 
-    const res = await fetch('http://localhost:5000/api/rooms/upload', {
+    const res = await fetch('https://prms-mmu.onrender.com/api/rooms/upload', {
       method: 'POST',
       headers: { Authorization: `Bearer ${token}` },
       body: formData

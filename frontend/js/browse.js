@@ -31,7 +31,7 @@ let allRooms = [];
 
 async function fetchRooms() {
   try {
-    const res = await fetch('http://localhost:5000/api/rooms');
+    const res = await fetch('https://prms-mmu.onrender.com/api/rooms');
     allRooms = await res.json();
     renderRooms(allRooms);
   } catch (err) {
@@ -153,7 +153,7 @@ async function submitRequest() {
   }
 
   try {
-    const res = await fetch('http://localhost:5000/api/requests', {
+    const res = await fetch('https://prms-mmu.onrender.com/api/requests', {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
       body: JSON.stringify({ student_name, student_id, student_email, student_phone, preferred_date, message, room_id: selectedRoomId })

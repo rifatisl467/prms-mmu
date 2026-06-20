@@ -43,7 +43,7 @@ function showTab(tab) {
 // ======= FETCH PENDING LISTINGS =======
 async function fetchPendingListings() {
   try {
-    const res = await fetch('http://localhost:5000/api/rooms/admin/pending', {
+    const res = await fetch('https://prms-mmu.onrender.com/api/rooms/admin/pending', {
       headers: { Authorization: `Bearer ${token}` }
     });
     const rooms = await res.json();
@@ -88,7 +88,7 @@ async function fetchPendingListings() {
 // ======= APPROVE ROOM =======
 async function approveRoom(roomId) {
   try {
-    const res = await fetch(`http://localhost:5000/api/rooms/admin/approve/${roomId}`, {
+    const res = await fetch(`https://prms-mmu.onrender.com/api/rooms/admin/approve/${roomId}`, {
       method: 'PUT',
       headers: { Authorization: `Bearer ${token}` }
     });
@@ -105,7 +105,7 @@ async function approveRoom(roomId) {
 // ======= REJECT ROOM =======
 async function rejectRoom(roomId) {
   try {
-    const res = await fetch(`http://localhost:5000/api/rooms/admin/reject/${roomId}`, {
+    const res = await fetch(`https://prms-mmu.onrender.com/api/rooms/admin/reject/${roomId}`, {
       method: 'PUT',
       headers: { Authorization: `Bearer ${token}` }
     });
@@ -122,7 +122,7 @@ async function rejectRoom(roomId) {
 // ======= FETCH PENDING REQUESTS =======
 async function fetchPendingRequests() {
   try {
-    const res = await fetch('http://localhost:5000/api/requests/admin/pending', {
+    const res = await fetch('https://prms-mmu.onrender.com/api/requests/admin/pending', {
       headers: { Authorization: `Bearer ${token}` }
     });
     const requests = await res.json();
@@ -164,7 +164,7 @@ async function fetchPendingRequests() {
 // ======= APPROVE REQUEST =======
 async function approveRequest(requestId) {
   try {
-    const res = await fetch(`http://localhost:5000/api/requests/admin/approve/${requestId}`, {
+    const res = await fetch(`https://prms-mmu.onrender.com/api/requests/admin/approve/${requestId}`, {
       method: 'PUT',
       headers: { Authorization: `Bearer ${token}` }
     });
@@ -181,7 +181,7 @@ async function approveRequest(requestId) {
 // ======= REJECT REQUEST =======
 async function rejectRequest(requestId) {
   try {
-    const res = await fetch(`http://localhost:5000/api/requests/admin/reject/${requestId}`, {
+    const res = await fetch(`https://prms-mmu.onrender.com/api/requests/admin/reject/${requestId}`, {
       method: 'PUT',
       headers: { Authorization: `Bearer ${token}` }
     });

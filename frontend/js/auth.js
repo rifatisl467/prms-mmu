@@ -26,7 +26,7 @@ async function handleLogin() {
 
   try {
     // Try admin login first
-    let res = await fetch('http://localhost:5000/api/auth/admin/login', {
+    let res = await fetch('https://prms-mmu.onrender.com/api/auth/admin/login', {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
       body: JSON.stringify({ username, password })
@@ -36,7 +36,7 @@ async function handleLogin() {
 
     // If admin login failed, try renter login
     if (!res.ok) {
-      res = await fetch('http://localhost:5000/api/auth/renter/login', {
+      res = await fetch('https://prms-mmu.onrender.com/api/auth/renter/login', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({ renter_id: username, password })
@@ -86,7 +86,7 @@ async function handleRegister() {
   }
 
   try {
-    const res = await fetch('http://localhost:5000/api/auth/renter/register', {
+    const res = await fetch('https://prms-mmu.onrender.com/api/auth/renter/register', {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
       body: JSON.stringify({ full_name, renter_id, password })
