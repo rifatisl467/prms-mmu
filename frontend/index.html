@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>MMU Melaka Student Residences</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="stylesheet" type="text/css" href="https://cdn.jsdelivr.net/npm/toastify-js/src/toastify.min.css">
+  <script type="text/javascript" src="https://cdn.jsdelivr.net/npm/toastify-js"></script>
+</head>
+
+<body class="bg-gray-50 font-sans">
+
+  <!-- NAVBAR -->
+  <nav class="bg-red-700 text-white px-6 py-4 flex justify-between items-center shadow-md">
+    <h1 class="text-xl font-bold tracking-wide">MMU Melaka Housing Soceity</h1>
+    <div class="flex gap-4">
+      <a href="login.html" class="bg-white text-red-700 px-4 py-2 rounded font-semibold hover:bg-red-100">Login</a>
+      <a href="renter-register.html" class="border border-white px-4 py-2 rounded hover:bg-red-600">Register</a>
+    </div>
+  </nav>
+
+  <!-- CAROUSEL -->
+  <div class="relative w-full overflow-hidden h-96 bg-gray-900">
+    <div id="carousel" class="flex transition-transform duration-700 ease-in-out h-full">
+      <div class="min-w-full h-full relative">
+        <img src="./assets/images/exrora.png" class="w-full h-full object-cover" />
+        <div class="absolute bottom-0 left-0 w-full bg-black bg-opacity-40 text-white text-center py-3 text-2xl font-bold">Exrora</div>
+      </div>
+      <div class="min-w-full h-full relative">
+        <img src="./assets/images/ugc.png" class="w-full h-full object-cover" />
+        <div class="absolute bottom-0 left-0 w-full bg-black bg-opacity-40 text-white text-center py-3 text-2xl font-bold">UGC</div>
+      </div>
+      <div class="min-w-full h-full relative">
+        <img src="./assets/images/emerald.png" class="w-full h-full object-cover" />
+        <div class="absolute bottom-0 left-0 w-full bg-black bg-opacity-40 text-white text-center py-3 text-2xl font-bold">Emerald</div>
+      </div>
+      <div class="min-w-full h-full relative">
+        <img src="./assets/images/tower.png" class="w-full h-full object-cover" />
+        <div class="absolute bottom-0 left-0 w-full bg-black bg-opacity-40 text-white text-center py-3 text-2xl font-bold">Tower</div>
+      </div>
+      <div class="min-w-full h-full relative">
+        <img src="./assets/images/zelore.png" class="w-full h-full object-cover" />
+        <div class="absolute bottom-0 left-0 w-full bg-black bg-opacity-40 text-white text-center py-3 text-2xl font-bold">Zelore</div>
+      </div>
+    </div>
+    <button onclick="prevSlide()" class="absolute left-4 top-1/2 -translate-y-1/2 bg-white text-red-700 px-3 py-1 rounded-full font-bold shadow text-xl">‹</button>
+    <button onclick="nextSlide()" class="absolute right-4 top-1/2 -translate-y-1/2 bg-white text-red-700 px-3 py-1 rounded-full font-bold shadow text-xl">›</button>
+    <div class="absolute bottom-12 w-full flex justify-center gap-2">
+      <span class="dot w-3 h-3 rounded-full bg-white cursor-pointer" onclick="goToSlide(0)"></span>
+      <span class="dot w-3 h-3 rounded-full bg-white opacity-50 cursor-pointer" onclick="goToSlide(1)"></span>
+      <span class="dot w-3 h-3 rounded-full bg-white opacity-50 cursor-pointer" onclick="goToSlide(2)"></span>
+      <span class="dot w-3 h-3 rounded-full bg-white opacity-50 cursor-pointer" onclick="goToSlide(3)"></span>
+      <span class="dot w-3 h-3 rounded-full bg-white opacity-50 cursor-pointer" onclick="goToSlide(4)"></span>
+    </div>
+  </div>
+
+  <!-- HERO TEXT -->
+  <div class="text-center py-8 bg-white shadow-sm">
+    <h2 class="text-3xl font-bold text-red-700">Find Your Room at MMU Melaka</h2>
+    <p class="text-gray-500 mt-2">Browse available rooms across 5 student residences</p>
+  </div>
+
+  <!-- FILTER BAR -->
+  <div class="max-w-6xl mx-auto px-6 py-6">
+    <div class="flex flex-wrap gap-4 bg-white p-4 rounded-lg shadow mb-6">
+      <select id="filterSociety" class="border border-gray-300 rounded px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-red-400">
+        <option value="">All Societies</option>
+        <option value="Exrora">Exrora</option>
+        <option value="UGC">UGC</option>
+        <option value="Emerald">Emerald</option>
+        <option value="Tower">Tower</option>
+        <option value="Zelore">Zelore</option>
+      </select>
+      <select id="filterStatus" class="border border-gray-300 rounded px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-red-400">
+        <option value="">All Availability</option>
+        <option value="Available Now">Available Now</option>
+        <option value="Available Next Month">Available Next Month</option>
+        <option value="Available in 2 Months">Available in 2 Months</option>
+      </select>
+      <button onclick="applyFilter()" class="bg-red-700 text-white px-4 py-2 rounded hover:bg-red-800 text-sm">Filter</button>
+      <button onclick="resetFilter()" class="bg-gray-200 text-gray-700 px-4 py-2 rounded hover:bg-gray-300 text-sm">Reset</button>
+    </div>
+
+    <!-- ROOM CARDS -->
+    <div id="roomCards" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+      <p class="text-gray-400 col-span-3 text-center py-10">Loading rooms...</p>
+    </div>
+  </div>
+
+  <!-- FOOTER -->
+  <footer class="bg-red-700 text-white text-center py-4 mt-10">
+    <p class="text-sm">MMU Melaka. All rights reserved.</p>
+  </footer>
+
+  <!-- REQUEST MODAL -->
+  <div id="requestModal" class="hidden fixed inset-0 bg-black bg-opacity-50 flex items-center justify-center z-50">
+    <div class="bg-white rounded-xl shadow-xl p-8 w-full max-w-md mx-4">
+      <div class="flex justify-between items-center mb-4">
+        <h3 class="text-xl font-bold text-red-700">Request This Room</h3>
+        <button onclick="closeRequestModal()" class="text-gray-400 hover:text-gray-600 text-2xl">×</button>
+      </div>
+      <p id="modalRoomName" class="text-sm text-gray-500 mb-4"></p>
+
+      <div class="space-y-4">
+        <div>
+          <label class="block text-sm font-medium text-gray-700 mb-1">Full Name</label>
+          <input id="student_name" type="text" placeholder="Enter your full name"
+            class="w-full border border-gray-300 rounded-lg px-4 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-red-400" />
+        </div>
+        <div>
+          <label class="block text-sm font-medium text-gray-700 mb-1">MMU Student ID</label>
+          <input id="student_id" type="text" placeholder="e.g. 1221234"
+            class="w-full border border-gray-300 rounded-lg px-4 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-red-400" />
+        </div>
+        <div>
+          <label class="block text-sm font-medium text-gray-700 mb-1">MMU Email</label>
+          <input id="student_email" type="email" placeholder="e.g. name@student.mmu.edu.my"
+            class="w-full border border-gray-300 rounded-lg px-4 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-red-400" />
+        </div>
+        <div>
+          <label class="block text-sm font-medium text-gray-700 mb-1">Phone Number</label>
+          <input id="student_phone" type="text" placeholder="e.g. 0123456789"
+            class="w-full border border-gray-300 rounded-lg px-4 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-red-400" />
+        </div>
+        <div>
+          <label class="block text-sm font-medium text-gray-700 mb-1">Preferred Move-in Date</label>
+          <input id="preferred_date" type="date"
+            class="w-full border border-gray-300 rounded-lg px-4 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-red-400" />
+        </div>
+        <div>
+          <label class="block text-sm font-medium text-gray-700 mb-1">Message (Optional)</label>
+          <textarea id="message" rows="3" placeholder="Any message to the admin..."
+            class="w-full border border-gray-300 rounded-lg px-4 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-red-400"></textarea>
+        </div>
+        <button onclick="submitRequest()"
+          class="w-full bg-red-700 text-white py-2 rounded-lg hover:bg-red-800 font-semibold text-sm">
+          Submit Request
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <script src="./js/browse.js"></script>
+
+</body>
+</html>

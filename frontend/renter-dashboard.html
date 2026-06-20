@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Renter Dashboard</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="stylesheet" type="text/css" href="https://cdn.jsdelivr.net/npm/toastify-js/src/toastify.min.css">
+<script type="text/javascript" src="https://cdn.jsdelivr.net/npm/toastify-js"></script>
+</head>
+<body class="bg-gray-50 font-sans">
+
+  <!-- NAVBAR -->
+  <nav class="bg-red-700 text-white px-6 py-4 flex justify-between items-center shadow-md">
+    <h1 class="text-xl font-bold tracking-wide">MMU Melaka Housing Soceity</h1>
+    <button onclick="logout()" class="border border-white px-4 py-2 rounded hover:bg-red-600 text-sm">Logout</button>
+  </nav>
+
+  <div class="max-w-4xl mx-auto px-6 py-10">
+
+    <!-- UPLOAD FORM -->
+    <div class="bg-white rounded-xl shadow p-6 mb-10">
+      <h2 class="text-xl font-bold text-gray-800 mb-4">Upload Room Listing</h2>
+
+      
+
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+        <div>
+          <label class="block text-sm font-medium text-gray-700 mb-1">Room Number</label>
+          <input id="room_number" type="text" placeholder="e.g. 101"
+            class="w-full border border-gray-300 rounded-lg px-4 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-red-400" />
+        </div>
+        <div>
+          <label class="block text-sm font-medium text-gray-700 mb-1">Society</label>
+          <select id="society" class="w-full border border-gray-300 rounded-lg px-4 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-red-400">
+            <option value="">Select society</option>
+            <option value="Exrora">Exrora</option>
+            <option value="UGC">UGC</option>
+            <option value="Emerald">Emerald</option>
+            <option value="Tower">Tower</option>
+            <option value="Zelore">Zelore</option>
+          </select>
+        </div>
+        <div>
+          <label class="block text-sm font-medium text-gray-700 mb-1">Room Type</label>
+          <select id="room_type" class="w-full border border-gray-300 rounded-lg px-4 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-red-400">
+            <option value="">Select room type</option>
+            <option value="RT-01">RT-01: Single room, single bed, Non-AC</option>
+            <option value="RT-02">RT-02: Single room, shared bedroom, Non-AC</option>
+            <option value="RT-03">RT-03: Single room, single bed, private bathroom, AC</option>
+            <option value="RT-04">RT-04: Single room, shared bedroom, AC</option>
+            <option value="RT-05">RT-05: Single room, shared bedroom, shared bathroom, AC</option>
+          </select>
+        </div>
+        <div>
+          <label class="block text-sm font-medium text-gray-700 mb-1">Floor</label>
+          <input id="floor" type="number" placeholder="e.g. 3"
+            class="w-full border border-gray-300 rounded-lg px-4 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-red-400" />
+        </div>
+        <div>
+          <label class="block text-sm font-medium text-gray-700 mb-1">Price per Month (RM)</label>
+          <input id="price_per_month" type="number" placeholder="e.g. 500"
+            class="w-full border border-gray-300 rounded-lg px-4 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-red-400" />
+        </div>
+        <div>
+          <label class="block text-sm font-medium text-gray-700 mb-1">Available From</label>
+          <input id="available_from" type="date"
+            class="w-full border border-gray-300 rounded-lg px-4 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-red-400" />
+        </div>
+      </div>
+
+      <div class="mt-4">
+        <label class="block text-sm font-medium text-gray-700 mb-1">Description</label>
+        <textarea id="description" rows="3" placeholder="Describe your room..."
+          class="w-full border border-gray-300 rounded-lg px-4 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-red-400"></textarea>
+      </div>
+
+      <div class="mt-4">
+        <label class="block text-sm font-medium text-gray-700 mb-1">Photos</label>
+        <input id="photos" type="file" multiple accept="image/*"
+          class="w-full border border-gray-300 rounded-lg px-4 py-2 text-sm" />
+      </div>
+
+      <button onclick="uploadRoom()"
+        class="mt-4 w-full bg-red-700 text-white py-2 rounded-lg hover:bg-red-800 font-semibold text-sm">
+        Submit Listing
+      </button>
+    </div>
+
+    <!-- MY LISTINGS -->
+    <h2 class="text-xl font-bold text-gray-800 mb-4">My Listings</h2>
+    <div id="loading" class="text-center py-10 text-gray-400">Loading your listings...</div>
+    <div id="listingsContainer" class="hidden space-y-3"></div>
+    <div id="emptyMsg" class="hidden text-center py-10 text-gray-400">No listings yet. Upload your first room above!</div>
+
+  </div>
+
+  <!-- FOOTER -->
+  <footer class="bg-red-700 text-white text-center py-4 mt-10">
+    <p class="text-sm">MMU Melaka. All rights reserved.</p>
+  </footer>
+
+  <script src="./js/renter.js"></script>
+
+</body>
+</html>
